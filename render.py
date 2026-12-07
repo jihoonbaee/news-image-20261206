@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Deterministic 1024x1024 world-news page for Sunday 6 December 2026.
 
-Entry 2: 34 date-checked stories, 13 original flat illustrations drawn with
+Entry 3: 36 date-checked stories, 13 original flat illustrations drawn with
 Pillow primitives, a pin map, a big-number strip, region chips and a UTC
-timeline. All strings pass through T(), which records their ink box so that
-check.py/analyze300.py can verify overflow, collisions and 300px legibility.
+timeline. Sunday-night results replace the stale "still counting / still
+scheduled" cards from Entry 2. All strings pass through T(), which records
+their ink box so that check.py/analyze300.py can verify overflow, collisions
+and 300px legibility.
 """
 import json
 from pathlib import Path
@@ -137,32 +139,78 @@ def scene(d, key, x0, y0, x1, y1):
         for i in range(4):
             d.ellipse([x0 + w * (.48 + i * .07), y0 + h * (.10 - i * .015),
                        x0 + w * (.58 + i * .07), y0 + h * (.22 - i * .015)], fill=(70, 68, 66))
+    elif key == "gaza":
+        d.rectangle([x0, y0, x1, y1], fill=(26, 34, 52))
+        for i in range(8):
+            xx = x0 + w * ((i * .41) % 1)
+            yy = y0 + h * ((i * .27) % .45)
+            d.ellipse([xx, yy, xx + 1.4, yy + 1.4], fill=(210, 210, 196))
+        for i, hh in enumerate([.30, .46, .26, .52, .36]):
+            xx = x0 + w * (.04 + i * .20)
+            d.rectangle([xx, y0 + h * (.92 - hh), xx + w * .15, y0 + h * .92], fill=(42, 46, 58))
+            d.rectangle([xx + w * .03, y0 + h * (.92 - hh + .05), xx + w * .06, y0 + h * .92], fill=(226, 196, 92))
+        d.polygon([(x0 + w * .30, y0 + h * .30), (x0 + w * .58, y0 + h * .18),
+                   (x0 + w * .54, y0 + h * .24), (x0 + w * .30, y0 + h * .34)], fill=(160, 168, 178))
+        d.polygon([(x0 + w * .52, y0 + h * .58), (x0 + w * .86, y0 + h * .30),
+                   (x0 + w * .62, y0 + h * .70)], fill=(230, 132, 38))
+        d.polygon([(x0 + w * .58, y0 + h * .60), (x0 + w * .78, y0 + h * .40),
+                   (x0 + w * .66, y0 + h * .72)], fill=(250, 210, 90))
+        d.ellipse([x0 + w * .50, y0 + h * .60, x0 + w * .62, y0 + h * .72], fill=(250, 240, 200))
+        d.ellipse([x0 + w * .52, y0 + h * .62, x0 + w * .60, y0 + h * .70], fill=(220, 70, 38))
+    elif key == "tornado":
+        d.rectangle([x0, y0, x1, y1], fill=(88, 98, 96))
+        d.rectangle([x0, y0 + h * .62, x1, y1], fill=(104, 108, 86))
+        d.polygon([(x0 + w * .34, y0 + h * .06), (x0 + w * .60, y0 + h * .06),
+                   (x0 + w * .52, y0 + h * .30), (x0 + w * .58, y0 + h * .52),
+                   (x0 + w * .44, y0 + h * .76), (x0 + w * .48, y0 + h * .52),
+                   (x0 + w * .40, y0 + h * .28)], fill=(48, 52, 54))
+        for i in range(3):
+            d.ellipse([x0 + w * (.34 + i * .02), y0 + h * (.10 + i * .10),
+                       x0 + w * (.60 - i * .02), y0 + h * (.20 + i * .10)], fill=(62, 66, 68))
+        d.rectangle([x0 + w * .08, y0 + h * .48, x0 + w * .28, y0 + h * .66], fill=(226, 218, 196))
+        d.polygon([(x0 + w * .04, y0 + h * .48), (x0 + w * .18, y0 + h * .34),
+                   (x0 + w * .32, y0 + h * .48)], fill=(120, 56, 44))
+        d.rectangle([x0 + w * .70, y0 + h * .52, x0 + w * .92, y0 + h * .68], fill=(214, 206, 184))
+        d.polygon([(x0 + w * .66, y0 + h * .52), (x0 + w * .81, y0 + h * .38),
+                   (x0 + w * .96, y0 + h * .52)], fill=(110, 52, 42))
+        for i, (xx, yy) in enumerate([(.12, .74), (.30, .82), (.62, .76), (.86, .80)]):
+            d.line([x0 + w * xx, y0 + h * yy, x0 + w * (xx + .06), y0 + h * (yy - .06)],
+                   fill=(210, 200, 176), width=2)
     elif key == "israel":
         d.rectangle([x0, y0, x1, y1], fill=(226, 217, 200))
-        d.rectangle([x0 + w * .10, y0 + h * .36, x0 + w * .86, y0 + h * .80], fill=(236, 231, 219))
-        for i in range(5):
-            xx = x0 + w * (.16 + i * .13)
-            d.rectangle([xx, y0 + h * .42, xx + w * .055, y0 + h * .78], fill=(190, 181, 164))
-        d.polygon([(x0 + w * .08, y0 + h * .36), (x0 + w * .50, y0 + h * .14),
-                   (x0 + w * .88, y0 + h * .36)], fill=(42, 55, 76))
-        d.ellipse([x0 + w * .64, y0 + h * .08, x0 + w * .92, y0 + h * .36], fill=(255, 253, 248))
-        d.ellipse([x0 + w * .68, y0 + h * .12, x0 + w * .88, y0 + h * .32], fill=(158, 26, 22))
-        d.line([x0 + w * .78, y0 + h * .22, x0 + w * .78, y0 + h * .14], fill=(255, 253, 248), width=2)
-        d.line([x0 + w * .78, y0 + h * .22, x0 + w * .84, y0 + h * .22], fill=(255, 253, 248), width=2)
-        d.rectangle([x0 + w * .12, y0 + h * .70, x0 + w * .30, y0 + h * .84], fill=(20, 52, 88))
+        d.rectangle([x0 + w * .08, y0 + h * .34, x0 + w * .74, y0 + h * .76], fill=(236, 231, 219))
+        for i in range(4):
+            xx = x0 + w * (.13 + i * .15)
+            d.rectangle([xx, y0 + h * .40, xx + w * .06, y0 + h * .74], fill=(190, 181, 164))
+        d.polygon([(x0 + w * .06, y0 + h * .34), (x0 + w * .41, y0 + h * .15),
+                   (x0 + w * .76, y0 + h * .34)], fill=(42, 55, 76))
+        d.ellipse([x0 + w * .78, y0 + h * .06, x0 + w * .96, y0 + h * .26], fill=(255, 253, 248))
+        d.ellipse([x0 + w * .81, y0 + h * .09, x0 + w * .93, y0 + h * .23], fill=(158, 26, 22))
+        d.line([x0 + w * .87, y0 + h * .16, x0 + w * .87, y0 + h * .11], fill=(255, 253, 248), width=2)
+        d.line([x0 + w * .87, y0 + h * .16, x0 + w * .91, y0 + h * .16], fill=(255, 253, 248), width=2)
+        # 47-seat change bloc, ten dots per row
+        for i in range(47):
+            xx = x0 + w * (.10 + (i % 10) * .078)
+            yy = y0 + h * (.80 + (i // 10) * .042)
+            d.ellipse([xx, yy, xx + w * .030, yy + h * .030], fill=(20, 52, 88))
     elif key == "gambia":
         d.rectangle([x0, y0, x1, y1], fill=(228, 190, 90))
         d.rectangle([x0, y0 + h * .62, x1, y1], fill=(170, 112, 48))
-        d.rectangle([x0 + w * .18, y0 + h * .34, x0 + w * .52, y0 + h * .78], fill=(122, 128, 134))
-        d.ellipse([x0 + w * .18, y0 + h * .28, x0 + w * .52, y0 + h * .42], fill=(178, 182, 186))
-        d.ellipse([x0 + w * .18, y0 + h * .72, x0 + w * .52, y0 + h * .84], fill=(86, 92, 98))
-        cols = [(188, 54, 44), (34, 92, 140), (232, 198, 62), (54, 128, 74), (244, 242, 232), (128, 70, 142)]
+        d.rectangle([x0 + w * .10, y0 + h * .38, x0 + w * .40, y0 + h * .78], fill=(122, 128, 134))
+        d.ellipse([x0 + w * .10, y0 + h * .32, x0 + w * .40, y0 + h * .46], fill=(178, 182, 186))
+        d.ellipse([x0 + w * .10, y0 + h * .72, x0 + w * .40, y0 + h * .84], fill=(86, 92, 98))
+        cols = [(188, 54, 44), (34, 92, 140), (232, 198, 62), (54, 128, 74)]
         for i, c in enumerate(cols):
-            xx = x0 + w * (.60 + (i % 3) * .10)
-            yy = y0 + h * (.22 + (i // 3) * .25)
-            d.ellipse([xx, yy, xx + w * .08, yy + h * .14], fill=c)
-            d.ellipse([xx + w * .015, yy + h * .02, xx + w * .035, yy + h * .06], fill=(255, 255, 255))
-        d.line([x0 + w * .56, y0 + h * .50, x0 + w * .74, y0 + h * .54], fill=(62, 40, 28), width=3)
+            xx = x0 + w * (.52 + (i % 2) * .10)
+            yy = y0 + h * (.30 + (i // 2) * .14)
+            d.ellipse([xx, yy, xx + w * .07, yy + h * .10], fill=c)
+            d.ellipse([xx + w * .015, yy + h * .02, xx + w * .030, yy + h * .045], fill=(255, 255, 255))
+        # result bars: Barrow 39.25% then Darboe 34.50%
+        for i, (bx, bh, c) in enumerate([(.58, .48, (188, 54, 44)), (.74, .42, (34, 92, 140))]):
+            d.rectangle([x0 + w * bx, y0 + h * (.80 - bh), x0 + w * (bx + .10), y0 + h * .80], fill=c)
+        d.line([x0 + w * .56, y0 + h * .80, x0 + w * .86, y0 + h * .80], fill=(62, 40, 28), width=2)
+        d.line([x0 + w * .62, y0 + h * .24, x0 + w * .68, y0 + h * .30], fill=(36, 92, 62), width=3)
+        d.line([x0 + w * .68, y0 + h * .30, x0 + w * .78, y0 + h * .18], fill=(36, 92, 62), width=3)
     elif key == "azores":
         d.rectangle([x0, y0, x1, y1], fill=(66, 84, 100))
         for i in range(8):
@@ -259,22 +307,29 @@ def scene(d, key, x0, y0, x1, y1):
         d.rectangle([x0 + w * .62, y0 + h * .18, x0 + w * .78, y0 + h * .42], fill=(30, 110, 64))
     elif key == "f1":
         d.rectangle([x0, y0, x1, y1], fill=(32, 42, 58))
-        d.rectangle([x0, y0 + h * .58, x1, y1], fill=(58, 66, 78))
-        for i in range(5):
-            d.rectangle([x0 + w * (.08 + i * .18), y0 + h * (.10 + (i % 2) * .06),
-                         x0 + w * (.14 + i * .18), y0 + h * (.16 + (i % 2) * .06)], fill=(240, 236, 222))
-        d.polygon([(x0 + w * .10, y0 + h * .72), (x0 + w * .34, y0 + h * .60),
-                   (x0 + w * .58, y0 + h * .64), (x0 + w * .54, y0 + h * .82),
-                   (x0 + w * .14, y0 + h * .84)], fill=(178, 42, 38))
-        d.rectangle([x0 + w * .34, y0 + h * .54, x0 + w * .46, y0 + h * .68], fill=(38, 42, 50))
-        d.ellipse([x0 + w * .18, y0 + h * .76, x0 + w * .30, y0 + h * .92], fill=(20, 20, 24))
-        d.ellipse([x0 + w * .46, y0 + h * .76, x0 + w * .58, y0 + h * .92], fill=(20, 20, 24))
-        d.rectangle([x0 + w * .72, y0 + h * .20, x0 + w * .90, y0 + h * .50], fill=(240, 236, 222))
+        d.rectangle([x0, y0 + h * .70, x1, y1], fill=(58, 66, 78))
+        for i in range(3):
+            d.ellipse([x0 + w * (.52 + i * .13), y0 + h * (.08 + (i % 2) * .04),
+                       x0 + w * (.60 + i * .13), y0 + h * (.16 + (i % 2) * .04)], fill=(224, 190, 70))
+        # podium: P1 centre, P2 left, P3 right
+        d.rectangle([x0 + w * .40, y0 + h * .58, x0 + w * .62, y0 + h * .82], fill=(210, 204, 188))
+        d.rectangle([x0 + w * .18, y0 + h * .66, x0 + w * .40, y0 + h * .82], fill=(168, 164, 154))
+        d.rectangle([x0 + w * .62, y0 + h * .70, x0 + w * .84, y0 + h * .82], fill=(168, 164, 154))
+        # winning car on the top step
+        d.polygon([(x0 + w * .42, y0 + h * .56), (x0 + w * .58, y0 + h * .50),
+                   (x0 + w * .64, y0 + h * .54), (x0 + w * .62, y0 + h * .60),
+                   (x0 + w * .44, y0 + h * .62)], fill=(178, 42, 38))
+        d.rectangle([x0 + w * .48, y0 + h * .47, x0 + w * .55, y0 + h * .53], fill=(38, 42, 50))
+        d.ellipse([x0 + w * .45, y0 + h * .58, x0 + w * .51, y0 + h * .64], fill=(20, 20, 24))
+        d.ellipse([x0 + w * .57, y0 + h * .56, x0 + w * .63, y0 + h * .62], fill=(20, 20, 24))
+        # checkered flag
+        d.rectangle([x0 + w * .76, y0 + h * .22, x0 + w * .94, y0 + h * .52], fill=(240, 236, 222))
         for i in range(2):
             for j in range(2):
                 if (i + j) % 2 == 0:
-                    d.rectangle([x0 + w * (.72 + i * .09), y0 + h * (.20 + j * .15),
-                                 x0 + w * (.81 + i * .09), y0 + h * (.35 + j * .15)], fill=(20, 20, 24))
+                    d.rectangle([x0 + w * (.76 + i * .09), y0 + h * (.22 + j * .15),
+                                 x0 + w * (.85 + i * .09), y0 + h * (.37 + j * .15)], fill=(20, 20, 24))
+        d.line([x0 + w * .94, y0 + h * .22, x0 + w * .94, y0 + h * .58], fill=(210, 204, 188), width=2)
     elif key == "encrypt":
         d.rectangle([x0, y0, x1, y1], fill=(22, 34, 50))
         for i in range(5):
@@ -293,21 +348,21 @@ def scene(d, key, x0, y0, x1, y1):
 
 # ---------------------------------------------------------------- data
 LEADS = [
-    dict(num="1", cap="TANKERS ABLAZE", region="MIDDLE EAST", scene="hormuz",
-         kick="HORMUZ · IRGC CLAIM · AL JAZEERA 6 DEC",
-         head="IRGC: 5 tankers\nablaze in Hormuz",
-         why="WHY IT MATTERS: A fifth of world oil rides this strait.",
-         status="CLAIM", source="IRGC claim via Al Jazeera / TOI · 6 Dec"),
-    dict(num="2", cap="SEATS", region="MIDDLE EAST", scene="israel",
-         kick="ISRAEL · DEADLINE 23:59 · JPOST 6 DEC",
-         head="Eisenkot's 27-seat\nbloc faces midnight",
-         why="WHY IT MATTERS: A coalition deal could end Netanyahu's run.",
-         status="CONFIRMED", source="JPost / Al Jazeera · 6 Dec"),
-    dict(num="3", cap="MARBLE VOTE", region="AFRICA", scene="gambia",
-         kick="GAMBIA · COUNTING MARBLES · AP 6 DEC",
-         head="Gambia counts\nmarbles for Barrow",
-         why="WHY IT MATTERS: A rare test of West African democracy.",
-         status="REPORTED", source="AP / Guardian · 6 Dec"),
+    dict(num="1", cap="COMMANDERS", region="MIDDLE EAST", scene="gaza",
+         kick="GAZA · AIRSTRIKE · AP 6 DEC",
+         head="Israel kills Hamas\nmilitary chief + 3",
+         why="WHY IT MATTERS: Hamas's chain of command is decapitated.",
+         status="CONFIRMED", source="AP · 6 Dec"),
+    dict(num="2", cap="47 SEATS", region="MIDDLE EAST", scene="israel",
+         kick="ISRAEL · GOVT FORMED · AP 6 DEC",
+         head="Eisenkot: 38th govt\n47 seats; caretaker",
+         why="WHY IT MATTERS: Told Herzog; emergency minority; vote in 7 days.",
+         status="CONFIRMED", source="AP / Reuters · 6 Dec"),
+    dict(num="3", cap="RESULT", region="AFRICA", scene="gambia",
+         kick="GAMBIA · IEC RESULT · REUTERS 6 DEC",
+         head="Barrow wins 3rd\nterm: 39.25%",
+         why="WHY IT MATTERS: Darboe 34.50%; turnout 68.8%.",
+         status="CONFIRMED", source="Reuters / AP · 6 Dec"),
     dict(num="4", cap="INJURED", region="EUROPE", scene="azores",
          kick="AZORES · 03:40 UTC · AL JAZEERA 6 DEC",
          head="Azores floods\nsweep cars; 5 hurt",
@@ -316,21 +371,21 @@ LEADS = [
 ]
 
 MIDS = [
-    dict(num="5", region="AFRICA", scene="drc",
+    dict(num="5", region="MIDDLE EAST", scene="hormuz",
+         kick="HORMUZ · IRGC CLAIM · AL JAZEERA 6 DEC", head="IRGC: 5 tankers\nablaze in Hormuz",
+         why="WHY IT MATTERS: A fifth of world oil rides this strait.", status="CLAIM", source="IRGC claim / Al Jazeera · 6 Dec"),
+    dict(num="6", region="AFRICA", scene="drc",
          kick="DRC · AL JAZEERA 6 DEC", head="Rebels near Uvira;\nfamilies flee",
          why="WHY IT MATTERS: another city may fall.", status="REPORTED", source="Al Jazeera · 6 Dec"),
-    dict(num="6", region="EUROPE", scene="mi6",
+    dict(num="7", region="EUROPE", scene="mi6",
          kick="UK · SKY NEWS 6 DEC", head="MI6 warns of\nAI Russian lies",
          why="WHY IT MATTERS: elections face AI fakery.", status="REPORTED", source="Sky News / Reuters · 6 Dec"),
-    dict(num="7", region="ASIA", scene="tianwen",
+    dict(num="8", region="ASIA", scene="tianwen",
          kick="CHINA · CCTV 6 DEC", head="Tianwen-2\nsamples asteroid",
          why="WHY IT MATTERS: China's first asteroid return.", status="CONFIRMED", source="CCTV · 6 Dec"),
-    dict(num="8", region="OCEANIA", scene="shark",
+    dict(num="9", region="OCEANIA", scene="shark",
          kick="AUSTRALIA · 13:05 AEDT", head="Shark attack:\nremains found",
          why="WHY IT MATTERS: a second fatal NSW scare.", status="CONFIRMED", source="Guardian · 6 Dec"),
-    dict(num="9", region="OCEANIA", scene="bondi",
-         kick="AUSTRALIA · 13:47 AEDT", head="Bondi marks\nyear since attack",
-         why="WHY IT MATTERS: 15 died; police on alert.", status="REPORTED", source="JPost / Reuters · 6 Dec"),
     dict(num="10", region="EUROPE", scene="france",
          kick="FRANCE · AL JAZEERA 6 DEC", head="France halves\nRussian visas",
          why="WHY IT MATTERS: Schengen tightens for Russians.", status="CONFIRMED", source="Al Jazeera / AFP · 6 Dec"),
@@ -338,11 +393,11 @@ MIDS = [
          kick="DOHA · STRAITS TIMES 6 DEC", head="Iran, Saudi FMs\nmeet in Doha",
          why="WHY IT MATTERS: Gulf rivals talk amid strikes.", status="REPORTED", source="Straits Times · 6 Dec"),
     dict(num="12", region="MIDEAST", scene="f1",
-         kick="ABU DHABI · 13:00 UTC · F1 6 DEC", head="F1 finale:\nHadjar on pole",
-         why="WHY IT MATTERS: last race decides the season.", status="SCHEDULED", source="F1 / Arab News · 6 Dec"),
-    dict(num="13", region="AMERICAS", scene="encrypt",
-         kick="US · STRAITS TIMES 6 DEC", head="AI threatens\nencryption",
-         why="WHY IT MATTERS: post-quantum move is urgent.", status="REPORTED", source="Straits Times / BBC · 6 Dec"),
+         kick="ABU DHABI · RESULT · F1 6 DEC", head="F1 Abu Dhabi:\nVerstappen wins",
+         why="WHY IT MATTERS: Piastri +1.672s; Antonelli P3; Hadjar P8.", status="CONFIRMED", source="Formula1.com · 6 Dec"),
+    dict(num="13", region="AMERICAS", scene="tornado",
+         kick="ARKANSAS · CNN/NWS 6 DEC", head="Arkansas EF3\ntornado: 36 hurt",
+         why="WHY IT MATTERS: 200+ buildings hit; emergency declared.", status="CONFIRMED", source="CNN / NWS · 6 Dec"),
 ]
 
 BRIEFS = [
@@ -352,48 +407,51 @@ BRIEFS = [
     ("04", "Merz: antisemitism", "JPost 6 Dec"),
     ("05", "Quneitra arrests", "Arab News 6 Dec"),
     ("06", "Korea nominee sorry", "SCMP 6 Dec"),
-    ("07", "Kowloon bypass", "SCMP 6 Dec"),
-    ("08", "Tszyu wins US debut", "Nine 6 Dec"),
-    ("09", "Houthi drones", "Arab News 6 Dec"),
-    ("10", "Aussie swim gold", "Guardian 6 Dec"),
-    ("11", "Channel: 2 dead", "Arab News 6 Dec"),
-    ("12", "North Cyprus votes", "Kibris 6 Dec"),
-    ("13", "Amami quake M6.4", "JMA 6 Dec"),
-    ("14", "Queensland >40°C", "ABC 6 Dec"),
-    ("15", "Bethlehem tree lit", "Al Jazeera 6 Dec"),
-    ("16", "NYC chef march", "Al Jazeera 6 Dec"),
-    ("17", "Asia-Pacific water", "Dawn 6 Dec"),
-    ("18", "Canada: Concacaf", "Sportsnet 6 Dec"),
-    ("19", "Beirut: 80 hurt", "Haaretz 6 Dec"),
-    ("20", "Boat: 2 dead", "Nine 6 Dec"),
-    ("21", "Albanese: 2028 run", "Guardian 6 Dec"),
+    ("07", "Houthi drones", "Arab News 6 Dec"),
+    ("08", "Aussie swim gold", "Guardian 6 Dec"),
+    ("09", "Channel: 2 dead", "Arab News 6 Dec"),
+    ("10", "CTP 40.3%, 25/50", "AFP 6 Dec"),
+    ("11", "Amami quake M6.4", "JMA 6 Dec"),
+    ("12", "Queensland >40°C", "ABC 6 Dec"),
+    ("13", "Bethlehem tree lit", "Al Jazeera 6 Dec"),
+    ("14", "NYC chef march", "Al Jazeera 6 Dec"),
+    ("15", "Asia-Pacific water", "Dawn 6 Dec"),
+    ("16", "Canada: Concacaf", "Sportsnet 6 Dec"),
+    ("17", "Beirut: 80 hurt", "Haaretz 6 Dec"),
+    ("18", "Boat: 2 dead", "Nine 6 Dec"),
+    ("19", "Albanese: 2028 run", "Guardian 6 Dec"),
+    ("20", "Bondi: one year on", "JPost 6 Dec"),
+    ("21", "AI vs encryption", "Straits Times 6 Dec"),
+    ("22", "Sun: F-16 friendly fire", "AP 6 Dec"),
+    ("23", "Schumer: no 2028 run", "NYT 6 Dec"),
 ]
 
 BIGNUMS = [
-    ("5", "TANKERS ABLAZE", "CLAIM"),
-    ("27", "EISENKOT SEATS", "CONFIRMED"),
-    ("80", "TROOPS HURT", "REPORTED"),
-    (">40°C", "AUSTRALIAN HEAT", "REPORTED"),
-    ("34", "STORIES VERIFIED", "6 DEC"),
+    ("47", "EISENKOT SEATS", "CONFIRMED"),
+    ("39.25%", "GAMBIA BARROW", "CONFIRMED"),
+    ("+1.672s", "F1 MARGIN", "CONFIRMED"),
+    ("36", "TORNADO HURT", "CONFIRMED"),
+    ("4", "HAMAS CHIEFS", "CONFIRMED"),
 ]
 
 # approximate lon/lat for map pins 1..13, with leader offsets for crowded areas
 PINS = [
-    (1, 56, 27), (2, 35, 31), (3, -16, 13), (4, -25, 38),
-    (5, 29, -2), (6, 0, 54), (7, 105, 35), (8, 150, -33),
-    (9, 151, -34), (10, 2, 47), (11, 51, 25), (12, 54, 24),
-    (13, -98, 38),
+    (1, 34.5, 31.4), (2, 35.2, 31.8), (3, -16, 13), (4, -25, 38),
+    (5, 56, 27), (6, 29, -2), (7, 0, 51.5), (8, 105, 35),
+    (9, 150, -33), (10, 2, 47), (11, 51, 25), (12, 54, 24),
+    (13, -94.5, 36.2),
 ]
-PIN_OFF = {1: (-12, -10), 6: (-8, -5), 8: (-8, -6), 9: (8, 6),
-           10: (8, 5), 11: (8, -2), 12: (13, 7)}
+PIN_OFF = {1: (-16, -12), 2: (14, 6), 3: (8, 5), 5: (14, -12),
+           6: (-8, -5), 7: (-8, -5), 9: (8, 6), 10: (8, 5),
+           11: (-18, 10), 12: (16, 12)}
 
 TL_EVENTS = [
     ("00:00", "IRGC tanker claim"),
     ("03:40", "Azores floods"),
     ("04:59", "Doha FMs meet"),
-    ("13:00", "F1 Abu Dhabi start"),
-    ("17:00", "Bondi anniversary"),
-    ("21:59", "Israel deadline"),
+    ("14:30", "F1 finish"),
+    ("17:08", "Gambia IEC result"),
+    ("20:00", "Eisenkot tells Herzog"),
 ]
 
 
@@ -407,9 +465,9 @@ fd = font(F_DATE, 64)
 T(d, M, 0, "SUNDAY ", fd, RED, "date-sunday", floor=40)
 sw = tw("SUNDAY ", fd)
 T(d, M + sw, 0, "6 DECEMBER 2026", fd, INK, "date", floor=40)
-T(d, M, 60, "THE WORLD IN ONE IMAGE · 4 LEADS · 9 MID · 21 BRIEFS",
+T(d, M, 60, "THE WORLD IN ONE IMAGE · 4 LEADS · 9 MID · 23 BRIEFS",
   font(F_SEMI, 14), MUT, "mast", floor=10)
-T(d, W - M, 60, "34 STORIES · ALL 6 DEC", font(F_BOLD, 14), RED, "mast-right", anchor="rt", floor=10)
+T(d, W - M, 60, "36 STORIES · ALL 6 DEC", font(F_BOLD, 14), RED, "mast-right", anchor="rt", floor=10)
 d.rectangle([M, 78, W - M, 80], fill=INK)
 
 # explicit date-check box
@@ -427,7 +485,7 @@ d.rectangle([M, 130, W - M, 131], fill=LINE)
 # ================================================================ leads 2x2
 LEAD_Y = 134
 LEAD_W = (W - 2 * M - 6) // 2
-LEAD_H = 128
+LEAD_H = 116
 LEAD_GAP = 4
 for i, lead in enumerate(LEADS):
     col, row = i % 2, i // 2
@@ -443,17 +501,17 @@ for i, lead in enumerate(LEADS):
     chip(d, x + 8, y + LEAD_H - 19, lead["region"], INK, (255, 253, 248), f"lead{i}-region", pad=3, floor=6)
     tx = x + 128
     twid = x + LEAD_W - 8 - tx
-    T(d, tx, y + 4, lead["kick"], font(F_BOLD, 9), BLUE, f"lead{i}-kick", floor=7)
-    fh, hl = fit(lead["head"], F_CB, 42, 40, twid, 2)
-    TL(d, tx, y + 16, hl, fh, INK, f"lead{i}-head", 42, floor=40)
-    T(d, tx, y + 103, lead["why"], font(F_BOLD, 8), MUT, f"lead{i}-why", floor=7)
-    stw = chip(d, tx, y + 114, lead["status"], RED if lead["status"] == "CLAIM" else BLUE,
+    T(d, tx, y + 2, lead["kick"], font(F_BOLD, 9), BLUE, f"lead{i}-kick", floor=7)
+    fh, hl = fit(lead["head"], F_CB, 40, 40, twid, 2)
+    TL(d, tx, y + 12, hl, fh, INK, f"lead{i}-head", 42, floor=40)
+    T(d, tx, y + 96, lead["why"], font(F_BOLD, 8), MUT, f"lead{i}-why", floor=7)
+    stw = chip(d, tx, y + 105, lead["status"], RED if lead["status"] == "CLAIM" else BLUE,
                (255, 253, 248), f"lead{i}-status", pad=3, floor=6)
-    T(d, tx + stw + 5, y + 114, lead["source"], font(F_MED, 8), MUT,
+    T(d, tx + stw + 5, y + 105, lead["source"], font(F_MED, 8), MUT,
       f"lead{i}-source", floor=7)
 
 # ================================================================ data band
-BAND_Y = 398
+BAND_Y = 374
 BAND_H = 64
 d.rounded_rectangle([M, BAND_Y, W - M, BAND_Y + BAND_H], radius=4, fill=(232, 226, 210), outline=LINE)
 # world map
@@ -491,12 +549,12 @@ bx0 = mx1 + 14
 bwid = W - M - 6 - bx0
 for i, (num, label, tag) in enumerate(BIGNUMS):
     x = bx0 + i * bwid / len(BIGNUMS)
-    T(d, x, BAND_Y + 5, num, font(F_CB, 27), RED, f"bignum{i}", floor=20)
+    T(d, x, BAND_Y + 5, num, font(F_CB, 23), RED, f"bignum{i}", floor=18)
     T(d, x, BAND_Y + 36, label, font(F_BOLD, 6), MUT, f"bignumlabel{i}", floor=5)
     T(d, x, BAND_Y + 46, tag, font(F_BOLD, 6), BLUE, f"bignumtag{i}", floor=5)
 
 # ================================================================ mid cards 3x3
-MID_Y = 466
+MID_Y = 442
 MID_W = 320
 MID_H = 94
 MID_GX = 10
@@ -524,8 +582,8 @@ for i, mid in enumerate(MIDS):
       f"mid{i}-source", floor=6)
 
 # ================================================================ briefs
-BRIEF_Y = 754
-ROWH = 31
+BRIEF_Y = 730
+ROWH = 30
 COLW = 320
 CGAP = 10
 for i, (num, text, src) in enumerate(BRIEFS):
